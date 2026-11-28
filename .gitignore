@@ -1,0 +1,19 @@
+# Python virtual environment & bytecode
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Node dependencies (frontend/dist is tracked so ready-to-run out of the box, or rebuilt via npm run build)
+frontend/node_modules/
+
+# Private runtime data, WebView2 Chromium cache/cookies, personal profiles & AI reading archive
+data/webview_profile/
+data/profiles/
+data/archive/
+data/desktop.log
+*.log
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
