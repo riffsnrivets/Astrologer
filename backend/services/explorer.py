@@ -18,11 +18,11 @@ from backend.schemas import (
     SavedReadingDetail,
     SavedReadingItem,
 )
+from backend.paths import USER_DATA_DIR
 from backend.services.astro_file_io import decode_as_bytes, parse_astrolog_as_content
 from backend.services.atlas import normalize_text
 
-ROOT_DIR = Path(__file__).resolve().parents[2]
-ARCHIVE_DIR = ROOT_DIR / "data" / "archive"
+ARCHIVE_DIR = USER_DATA_DIR / "archive"
 ARCHIVE_INDEX_PATH = ARCHIVE_DIR / "index.json"
 
 _LOCK = threading.Lock()
@@ -36,13 +36,13 @@ _WS_RE = re.compile(r"\s+")
 
 
 def resolve_default_chart_folder(folder_path: Optional[str] = None) -> Path:
-    """Resolve the chart folder path, defaulting to `~/Desktop/Astro` or `ROOT_DIR/data`."""
+    """Resolve the chart folder path, defaulting to `~/Desktop/Astro` or `USER_DATA_DIR`."""
     if folder_path and folder_path.strip():
         return Path(folder_path.strip()).expanduser()
     desktop_astro = Path.home() / "Desktop" / "Astro"
     if desktop_astro.is_dir():
         return desktop_astro
-    return ROOT_DIR / "data"
+    return USER_DATA_DIR
 
 
 def _is_skippable_system_as(path: Path, content: str) -> bool:

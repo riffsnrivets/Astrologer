@@ -10,12 +10,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import List, Optional
 
+from backend.paths import USER_DATA_DIR
 from backend.schemas import BirthDataInput, SavedProfile
 from backend.services.astro_file_io import decode_as_bytes, parse_astrolog_as_content
 
-PROFILES_DIR = Path(__file__).resolve().parents[2] / "data" / "profiles"
+PROFILES_DIR = USER_DATA_DIR / "profiles"
 PROFILES_PATH = PROFILES_DIR / "profiles.json"
-DEFAULT_SEED_AS_PATH = Path(r"C:\Users\caner\Desktop\Astro\Fatma.as")
+DEFAULT_SEED_AS_PATH = Path.home() / "Desktop" / "Astro" / "Fatma.as"
 
 _LOCK = threading.Lock()
 

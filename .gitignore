@@ -1,5 +1,9 @@
-# Python virtual environment & bytecode
+# Python virtual environment, PyInstaller build artifacts & release binaries
 .venv/
+build/
+dist/
+release/
+*.spec
 __pycache__/
 *.py[cod]
 *$py.class

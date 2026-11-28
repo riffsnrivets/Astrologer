@@ -68,11 +68,12 @@ from backend.services.explorer import (
     save_reading,
     scan_external_chart_folder,
 )
+from backend.paths import BUNDLE_DIR
 from backend.services.markdown_exporter import generate_markdown_report
 from backend.services.profiles import delete_profile, list_profiles, save_profile
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
-FRONTEND_DIST = ROOT_DIR / "frontend" / "dist"
+ROOT_DIR = BUNDLE_DIR
+FRONTEND_DIST = BUNDLE_DIR / "frontend" / "dist"
 
 app = FastAPI(
     title="Astrologer API — Riffs & Rivets",

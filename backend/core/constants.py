@@ -10,9 +10,10 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import swisseph as swe
 
+from backend.paths import BUNDLE_DIR
 from backend.schemas import HouseCusp, LanguageCode, PlanetPosition
 
-EPHEM_DIR: str = str(Path(__file__).resolve().parents[2] / "data" / "ephem")
+EPHEM_DIR: str = str(BUNDLE_DIR / "data" / "ephem")
 os.environ["SE_EPHE_PATH"] = EPHEM_DIR
 swe.set_ephe_path(EPHEM_DIR)
 _SWE_TLS = threading.local()

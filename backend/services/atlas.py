@@ -18,9 +18,10 @@ from pathlib import Path
 from typing import Dict, FrozenSet, List, Optional, Tuple
 from zoneinfo import ZoneInfo
 
+from backend.paths import BUNDLE_DIR
 from backend.schemas import CityMatch, TimezoneResolutionResponse
 
-ATLAS_PATH = Path(__file__).resolve().parents[2] / "data" / "atlas.as"
+ATLAS_PATH = BUNDLE_DIR / "data" / "atlas.as"
 
 _SUPPORTED_LANGS = ("tr", "en", "fr")
 

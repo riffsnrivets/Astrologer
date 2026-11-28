@@ -25,11 +25,13 @@ ROOT_DIR = Path(__file__).resolve().parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-STORAGE_DIR = ROOT_DIR / "data" / "webview_profile"
+from backend.paths import BUNDLE_DIR, USER_DATA_DIR  # noqa: E402
+
+STORAGE_DIR = USER_DATA_DIR / "webview_profile"
 STORAGE_DIR.mkdir(parents=True, exist_ok=True)
 
-# Under pythonw.exe on Windows, stdout/stderr are None; bind them before importing uvicorn
-_LOG_PATH = ROOT_DIR / "data" / "desktop.log"
+# Under pythonw.exe / frozen --windowed on Windows, stdout/stderr are None; bind them before importing uvicorn
+_LOG_PATH = USER_DATA_DIR / "desktop.log"
 if sys.stdout is None:
     sys.stdout = open(_LOG_PATH, "a", encoding="utf-8")
 if sys.stderr is None:
@@ -336,8 +338,8 @@ class AstrologerStudioForm:
         self.form.MinimumSize = Size(980, 640)
         self.form.StartPosition = WinForms.FormStartPosition.CenterScreen
         self.form.BackColor = Color.FromArgb(255, 11, 16, 32)
-        ico_path = ROOT_DIR / "data" / "astrologer.ico"
-        logo_path = ROOT_DIR / "data" / "astrologer-icon.png"
+        ico_path = BUNDLE_DIR / "data" / "astrologer.ico"
+        logo_path = BUNDLE_DIR / "data" / "astrologer-icon.png"
         if ico_path.is_file():
             try:
                 self.form.Icon = Icon(str(ico_path))
@@ -348,6 +350,11 @@ class AstrologerStudioForm:
                 with Bitmap(str(logo_path)) as raw_bmp:
                     icon_bmp = Bitmap(raw_bmp, Size(64, 64))
                     self.form.Icon = Icon.FromHandle(icon_bmp.GetHicon())
+            except Exception:
+                pass
+        elif getattr(sys, "frozen", False):
+            try:
+                self.form.Icon = Icon.ExtractAssociatedIcon(sys.executable)
             except Exception:
                 pass
 
@@ -816,7 +823,79 @@ class AstrologerStudioForm:
                 self._on_click_save_reading(None, None)
 
 
+def _run_self_test(out_path: str) -> int:
+    """Headless end-to-end verification for the frozen PyInstaller executable."""
+    try:
+        port = find_free_port(18865)
+        base_url = f"http://127.0.0.1:{port}"
+        server_thread = threading.Thread(target=run_api_server, args=(port,), daemon=True)
+        server_thread.start()
+        if not wait_for_server(f"{base_url}/api/health", timeout_sec=15.0):
+            Path(out_path).write_text("FAIL: server did not start", encoding="utf-8")
+            return 1
+
+        with urllib.request.urlopen(f"{base_url}/api/cities?q=saint%20louis%20senegal") as r:
+            cities = json.loads(r.read().decode("utf-8"))
+        assert len(cities) > 0 and cities[0]["country_code"] == "SN"
+
+        sample_birth = {
+            "name": "SelfTest",
+            "date": "1997-08-02",
+            "time": "12:00",
+            "location_name": "Saint-Louis, Senegal",
+            "latitude": 16.0179,
+            "longitude": -16.4896,
+            "timezone": "Africa/Dakar",
+            "house_system": "P",
+            "true_node": False,
+            "lang": "tr",
+        }
+        req = urllib.request.Request(
+            f"{base_url}/api/chart/natal",
+            data=json.dumps(sample_birth).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req) as r:
+            natal = json.loads(r.read().decode("utf-8"))
+        assert len(natal["planets"]) >= 12 and len(natal["fixed_stars"]) >= 1
+
+        ui_err: list[str] = []
+
+        def check_winforms() -> None:
+            try:
+                props = CoreWebView2CreationProperties()
+                props.UserDataFolder = str(STORAGE_DIR)
+                ic = Icon(str(BUNDLE_DIR / "data" / "astrologer.ico"))
+                assert ic is not None
+                ic.Dispose()
+            except Exception as exc:
+                ui_err.append(repr(exc))
+
+        t = Thread(ThreadStart(check_winforms))
+        t.SetApartmentState(ApartmentState.STA)
+        t.Start()
+        t.Join(4000)
+        if ui_err:
+            Path(out_path).write_text(f"FAIL UI: {ui_err}", encoding="utf-8")
+            return 2
+
+        Path(out_path).write_text(
+            f"SELF_TEST_OK | ASC={natal['ascendant']['sign_tr']} {natal['ascendant']['formatted_deg']} | BUNDLE={BUNDLE_DIR}",
+            encoding="utf-8",
+        )
+        return 0
+    except Exception as exc:
+        Path(out_path).write_text(f"FAIL: {exc!r}", encoding="utf-8")
+        return 3
+
+
 def main() -> None:
+    if "--self-test" in sys.argv:
+        idx = sys.argv.index("--self-test")
+        report_file = sys.argv[idx + 1] if idx + 1 < len(sys.argv) else str(USER_DATA_DIR / "selftest.txt")
+        os._exit(_run_self_test(report_file))
+
     desktop_bridge.activate_desktop_shell()
 
     port = find_free_port(8765)
