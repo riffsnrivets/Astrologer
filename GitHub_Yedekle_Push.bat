@@ -2,7 +2,7 @@
 chcp 65001 >nul
 cd /d "%~dp0"
 echo === Astrologer (Riffs ^& Rivets) — GitHub Senkronizasyonu ===
-echo Hedef Repo: https://github.com/canerdat-max/Astrologer.git
+echo Hedef Repo: https://github.com/riffsnrivets/Astrologer.git
 echo.
 git status --porcelain > "%TEMP%\astro_git_status.txt"
 for %%A in ("%TEMP%\astro_git_status.txt") do if %%~zA GTR 0 (
