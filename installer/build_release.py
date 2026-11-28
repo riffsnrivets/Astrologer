@@ -138,11 +138,13 @@ def main() -> None:
         "Astrologer Portable Mode — user profiles, archive, and browser session are stored in ./user_data\n",
         encoding="utf-8",
     )
-    (portable_dir / "BENI_OKU_PORTABLE.txt").write_text(
-        "Astrologer v2.0 — Taşınabilir (Portable) Sürüm\n"
+    (portable_dir / "README_PORTABLE.txt").write_text(
+        "Astrologer v2.0 — Portable Edition\n"
         "Riffs & Rivets Studio — \"Inspired by People, Made for Solutions\"\n\n"
-        "Kurulum gerektirmez! Doğrudan `Astrologer.exe` dosyasına çift tıklayarak çalıştırabilirsiniz.\n"
-        "Kayıtlı haritalarınız ve AI yorum arşiviniz bu klasörün içindeki `user_data` dizininde saklanır.\n",
+        "No installation required! Double-click `Astrologer.exe` to launch.\n"
+        "Languages included: English (default), Turkish (TR), and French (FR).\n"
+        "Your saved chart profiles and AI reading archive are stored locally inside `./user_data`.\n"
+        "Sample Astrolog (.as) charts are included inside `./sample_charts`.\n",
         encoding="utf-8",
     )
     portable_zip = RELEASE_DIR / "Astrologer-Portable-v2.0-win64.zip"

@@ -35,7 +35,7 @@ namespace AstrologerInstaller
 
         public SetupForm()
         {
-            this.Text = "Astrologer v2.0 Kurulumu — Riffs & Rivets";
+            this.Text = "Astrologer v2.0 Setup — Riffs & Rivets";
             this.ClientSize = new Size(560, 415);
             this.FormBorderStyle = FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
@@ -87,11 +87,12 @@ namespace AstrologerInstaller
             lblStudio.Font = new Font("Segoe UI", 9.25f, FontStyle.Italic);
             lblStudio.ForeColor = Color.FromArgb(251, 191, 36);
             lblStudio.AutoSize = true;
+            lblTitle.BringToFront();
             lblStudio.Location = new Point(110, 50);
             header.Controls.Add(lblStudio);
 
             Label lblDesc = new Label();
-            lblDesc.Text = "Swiss Ephemeris • Natal, Transit, Progressed, Sinastri & Gemini AI Stüdyosu";
+            lblDesc.Text = "Swiss Ephemeris • Natal, Transits, Progressions, Synastry & Gemini AI Studio";
             lblDesc.Font = new Font("Segoe UI", 8.75f, FontStyle.Regular);
             lblDesc.ForeColor = Color.FromArgb(148, 163, 184);
             lblDesc.AutoSize = true;
@@ -99,7 +100,7 @@ namespace AstrologerInstaller
             header.Controls.Add(lblDesc);
 
             Label lblDir = new Label();
-            lblDir.Text = "Kurulum Klasörü (Install Location):";
+            lblDir.Text = "Install Location:";
             lblDir.AutoSize = true;
             lblDir.ForeColor = Color.FromArgb(203, 213, 225);
             lblDir.Location = new Point(24, 122);
@@ -120,7 +121,7 @@ namespace AstrologerInstaller
             this.Controls.Add(txtPath);
 
             btnBrowse = new Button();
-            btnBrowse.Text = "Gözat...";
+            btnBrowse.Text = "Browse...";
             btnBrowse.Location = new Point(448, 144);
             btnBrowse.Size = new Size(88, 29);
             StyleSecondaryButton(btnBrowse);
@@ -128,7 +129,7 @@ namespace AstrologerInstaller
             this.Controls.Add(btnBrowse);
 
             chkDesktop = new CheckBox();
-            chkDesktop.Text = "Masaüstüne Astrologer kısayolu oluştur (Create Desktop Shortcut)";
+            chkDesktop.Text = "Create Desktop Shortcut (Astrologer)";
             chkDesktop.Checked = true;
             chkDesktop.AutoSize = true;
             chkDesktop.Location = new Point(24, 190);
@@ -136,7 +137,7 @@ namespace AstrologerInstaller
             this.Controls.Add(chkDesktop);
 
             chkStartMenu = new CheckBox();
-            chkStartMenu.Text = "Başlat Menüsüne ekle (Add to Windows Start Menu)";
+            chkStartMenu.Text = "Add to Windows Start Menu";
             chkStartMenu.Checked = true;
             chkStartMenu.AutoSize = true;
             chkStartMenu.Location = new Point(24, 220);
@@ -144,7 +145,7 @@ namespace AstrologerInstaller
             this.Controls.Add(chkStartMenu);
 
             chkLaunch = new CheckBox();
-            chkLaunch.Text = "Kurulum tamamlandığında Astrologer'ı başlat";
+            chkLaunch.Text = "Launch Astrologer when installation completes";
             chkLaunch.Checked = true;
             chkLaunch.AutoSize = true;
             chkLaunch.Location = new Point(24, 250);
@@ -152,7 +153,7 @@ namespace AstrologerInstaller
             this.Controls.Add(chkLaunch);
 
             lblStatus = new Label();
-            lblStatus.Text = "Kuruluma hazır.";
+            lblStatus.Text = "Ready to install.";
             lblStatus.AutoSize = false;
             lblStatus.Size = new Size(512, 22);
             lblStatus.Location = new Point(24, 292);
@@ -167,7 +168,7 @@ namespace AstrologerInstaller
             this.Controls.Add(progressBar);
 
             btnInstall = new Button();
-            btnInstall.Text = "Kur (Install)";
+            btnInstall.Text = "Install";
             btnInstall.Location = new Point(320, 358);
             btnInstall.Size = new Size(116, 36);
             btnInstall.FlatStyle = FlatStyle.Flat;
@@ -180,7 +181,7 @@ namespace AstrologerInstaller
             this.Controls.Add(btnInstall);
 
             btnCancel = new Button();
-            btnCancel.Text = "İptal";
+            btnCancel.Text = "Cancel";
             btnCancel.Location = new Point(444, 358);
             btnCancel.Size = new Size(92, 36);
             StyleSecondaryButton(btnCancel);
@@ -202,7 +203,7 @@ namespace AstrologerInstaller
         {
             using (FolderBrowserDialog dlg = new FolderBrowserDialog())
             {
-                dlg.Description = "Astrologer kurulum klasörünü seçin:";
+                dlg.Description = "Select destination folder for Astrologer:";
                 dlg.SelectedPath = txtPath.Text;
                 if (dlg.ShowDialog(this) == DialogResult.OK)
                 {
@@ -265,12 +266,12 @@ namespace AstrologerInstaller
         {
             try
             {
-                UpdateProgress(4, "Hedef klasör hazırlanıyor...");
+                UpdateProgress(4, "Preparing destination folder...");
                 Directory.CreateDirectory(targetDir);
 
                 Stream payloadStream = Assembly.GetExecutingAssembly().GetManifestResourceStream("AstrologerPayload.zip");
                 if (payloadStream == null)
-                    throw new Exception("Kurulum paketi kaynagi (AstrologerPayload.zip) bulunamadi.");
+                    throw new Exception("Embedded payload resource (AstrologerPayload.zip) not found.");
 
                 using (ZipArchive archive = new ZipArchive(payloadStream, ZipArchiveMode.Read))
                 {
@@ -296,7 +297,7 @@ namespace AstrologerInstaller
                         if (current % 15 == 0 || current == total)
                         {
                             int pct = 5 + (int)((current * 85.0) / total);
-                            UpdateProgress(pct, "Dosyalar çıkarılıyor (" + current + " / " + total + ")...");
+                            UpdateProgress(pct, "Extracting files (" + current + " / " + total + ")...");
                         }
                     }
                 }
@@ -305,7 +306,7 @@ namespace AstrologerInstaller
                 string uninstallPath = Path.Combine(targetDir, "Uninstall_Astrologer.exe");
                 installedExePath = exePath;
 
-                UpdateProgress(93, "Kısayollar ve Windows kaydı oluşturuluyor...");
+                UpdateProgress(93, "Creating shortcuts & Windows registration...");
                 if (makeDesktop)
                 {
                     string deskLnk = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "Astrologer.lnk");
@@ -325,8 +326,8 @@ namespace AstrologerInstaller
                     installFinished = true;
                     progressBar.Value = 100;
                     lblStatus.ForeColor = Color.FromArgb(52, 211, 153);
-                    lblStatus.Text = "✓ Kurulum başarıyla tamamlandı!";
-                    btnInstall.Text = "Bitir (Finish)";
+                    lblStatus.Text = "✓ Installation completed successfully!";
+                    btnInstall.Text = "Finish";
                     btnInstall.BackColor = Color.FromArgb(16, 185, 129);
                     btnInstall.Enabled = true;
                 }));
@@ -337,10 +338,10 @@ namespace AstrologerInstaller
                 {
                     isInstalling = false;
                     lblStatus.ForeColor = Color.FromArgb(248, 113, 113);
-                    lblStatus.Text = "Hata: " + ex.Message;
+                    lblStatus.Text = "Error: " + ex.Message;
                     btnInstall.Enabled = true;
                     btnCancel.Enabled = true;
-                    MessageBox.Show(this, "Kurulum sırasında bir hata oluştu:\n\n" + ex.Message, "Kurulum Hatası", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(this, "An error occurred during installation:\n\n" + ex.Message, "Setup Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }));
             }
         }

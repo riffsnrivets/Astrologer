@@ -2,33 +2,35 @@ import type { BirthDataInput, FocusMode, LanguageCode } from '../../types/astrol
 import { TRANSLATIONS } from '../../i18n/translations';
 
 export const DEFAULT_BIRTH_DATA: BirthDataInput = {
-  name: 'Defne Yıldız',
+  name: 'Clara Bennett',
   date: '1994-05-15',
   time: '14:30',
-  location_name: 'İstanbul, Türkiye',
-  latitude: 41.013889,
-  longitude: 28.949722,
-  timezone: 'Europe/Istanbul',
+  location_name: 'London, United Kingdom',
+  latitude: 51.5085,
+  longitude: -0.1257,
+  timezone: 'Europe/London',
   manual_utc_offset_hours: null,
   manual_std_offset_hours: null,
   manual_dst_hours: null,
   house_system: 'P',
   true_node: false,
+  lang: 'en',
 };
 
 export const DEFAULT_PARTNER_DATA: BirthDataInput = {
-  name: 'Kerem Aydın',
+  name: 'Ethan Walker',
   date: '1992-10-21',
   time: '09:15',
-  location_name: 'İzmir, Türkiye',
-  latitude: 38.412778,
-  longitude: 27.138333,
-  timezone: 'Europe/Istanbul',
+  location_name: 'New York, NY, USA',
+  latitude: 40.7143,
+  longitude: -74.006,
+  timezone: 'America/New_York',
   manual_utc_offset_hours: null,
   manual_std_offset_hours: null,
   manual_dst_hours: null,
   house_system: 'P',
   true_node: false,
+  lang: 'en',
 };
 
 export const HOUSE_SYSTEM_CODES = ['P', 'W', 'K', 'E', 'R', 'C'] as const;

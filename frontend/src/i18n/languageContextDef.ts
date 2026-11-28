@@ -9,7 +9,7 @@ export interface LanguageContextValue {
 }
 
 export const LanguageContext = createContext<LanguageContextValue>({
-  lang: 'tr',
+  lang: 'en',
   setLang: () => undefined,
-  t: TRANSLATIONS.tr,
+  t: TRANSLATIONS.en,
 });

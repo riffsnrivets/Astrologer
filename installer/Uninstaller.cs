@@ -21,8 +21,8 @@ namespace AstrologerInstaller
             Application.SetCompatibleTextRenderingDefault(false);
 
             DialogResult confirm = MessageBox.Show(
-                "Astrologer uygulamasini bilgisayarinizdan kaldirmak istediginize emin misiniz?\n\n(Kayitli harita profilleriniz ve AI yorum arsiviniz korunacaktir.)",
-                "Astrologer — Kaldir (Riffs & Rivets)",
+                "Are you sure you want to uninstall Astrologer from your computer?\n\n(Your saved chart profiles and AI reading archive will be preserved.)",
+                "Astrologer — Uninstall (Riffs & Rivets)",
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question
             );
@@ -43,7 +43,6 @@ namespace AstrologerInstaller
             }
             catch { }
 
-            // Self-delete install directory via delayed cmd after process exits
             try
             {
                 ProcessStartInfo psi = new ProcessStartInfo("cmd.exe",
@@ -55,7 +54,7 @@ namespace AstrologerInstaller
             catch { }
 
             MessageBox.Show(
-                "Astrologer basariyla kaldirildi.",
+                "Astrologer has been successfully uninstalled.",
                 "Astrologer — Riffs & Rivets",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information

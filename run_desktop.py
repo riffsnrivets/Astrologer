@@ -431,10 +431,10 @@ class AstrologerStudioForm:
         left_flow.WrapContents = False
         left_flow.BackColor = Color.Transparent
 
-        self.btn_back_to_split = self._make_btn("⇔ Yan Yana", 82, bg_rgb=(30, 58, 138), fg_rgb=(219, 234, 254))
+        self.btn_back_to_split = self._make_btn("⇔ Split", 68, bg_rgb=(30, 58, 138), fg_rgb=(219, 234, 254))
         self.btn_back_to_split.Click += self._on_click_split
 
-        self.btn_full_browser = self._make_btn("⛶ Tam", 58)
+        self.btn_full_browser = self._make_btn("⛶ Full", 58)
         self.btn_full_browser.Click += self._on_click_full_browser
 
         self.btn_hide_browser = self._make_btn("✕", 30, bg_rgb=(69, 10, 10), fg_rgb=(254, 202, 202))
@@ -449,7 +449,7 @@ class AstrologerStudioForm:
         self.btn_reload = self._make_btn("↻", 28)
         self.btn_reload.Click += self._on_click_reload
 
-        self.btn_gemini = self._make_btn("Gemini", 58, bg_rgb=(49, 46, 129), fg_rgb=(224, 231, 255))
+        self.btn_gemini = self._make_btn("Gemini", 60, bg_rgb=(49, 46, 129), fg_rgb=(224, 231, 255))
         self.btn_gemini.Click += self._on_click_go_gemini
 
         for ctrl in (
@@ -469,16 +469,16 @@ class AstrologerStudioForm:
         right_flow.WrapContents = False
         right_flow.BackColor = Color.Transparent
 
-        self.btn_go = self._make_btn("Git", 38)
+        self.btn_go = self._make_btn("Go", 38)
         self.btn_go.Click += self._on_click_go_url
 
         self.btn_reinject = self._make_btn(
-            "📋 Promptu Gönder", 122, bg_rgb=(88, 28, 135), fg_rgb=(243, 232, 255)
+            "📋 Send Prompt", 112, bg_rgb=(88, 28, 135), fg_rgb=(243, 232, 255)
         )
         self.btn_reinject.Click += self._on_click_reinject
 
         self.btn_save_reading = self._make_btn(
-            "💾 Yorumu Kaydet", 126, bg_rgb=(6, 78, 59), fg_rgb=(209, 250, 229)
+            "💾 Save Reply", 112, bg_rgb=(6, 78, 59), fg_rgb=(209, 250, 229)
         )
         self.btn_save_reading.Click += self._on_click_save_reading
 
@@ -839,16 +839,16 @@ def _run_self_test(out_path: str) -> int:
         assert len(cities) > 0 and cities[0]["country_code"] == "SN"
 
         sample_birth = {
-            "name": "Defne Yıldız",
+            "name": "Clara Bennett",
             "date": "1994-05-15",
             "time": "14:30",
-            "location_name": "İstanbul, Türkiye",
-            "latitude": 41.013889,
-            "longitude": 28.949722,
-            "timezone": "Europe/Istanbul",
+            "location_name": "London, United Kingdom",
+            "latitude": 51.5085,
+            "longitude": -0.1257,
+            "timezone": "Europe/London",
             "house_system": "P",
             "true_node": False,
-            "lang": "tr",
+            "lang": "en",
         }
         req = urllib.request.Request(
             f"{base_url}/api/chart/natal",

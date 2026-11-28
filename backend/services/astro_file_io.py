@@ -275,8 +275,8 @@ def parse_astrolog_as_content(content: str) -> BirthDataInput:
     dst_offset: Optional[float] = None
     longitude: Optional[float] = None
     latitude: Optional[float] = None
-    name: str = "Adsız Harita"
-    location_name: str = "Bilinmeyen Konum"
+    name: str = "Untitled Chart"
+    location_name: str = "Unknown Location"
     house_system: str = "P"
     true_node: bool = False
 
@@ -376,7 +376,7 @@ def parse_astrolog_as_content(content: str) -> BirthDataInput:
     matched_city = find_nearest_city(
         latitude=latitude,
         longitude=longitude,
-        location_hint=location_name if location_name != "Bilinmeyen Konum" else None,
+        location_hint=location_name if location_name != "Unknown Location" else None,
     )
 
     return BirthDataInput(
@@ -392,6 +392,7 @@ def parse_astrolog_as_content(content: str) -> BirthDataInput:
         manual_dst_hours=manual_dst,
         house_system=house_system,
         true_node=true_node,
+        lang="en",
     )
 
 
@@ -476,8 +477,8 @@ def export_astrolog_as_content(
     lon_str = _format_dms(birth.longitude, "E", "W")
     lat_str = _format_dms(birth.latitude, "N", "S")
 
-    safe_name = _sanitize_quoted(birth.name or "Adsız Harita")
-    safe_loc = _sanitize_quoted(birth.location_name or "Bilinmeyen Konum")
+    safe_name = _sanitize_quoted(birth.name or "Untitled Chart")
+    safe_loc = _sanitize_quoted(birth.location_name or "Unknown Location")
 
     lines = [
         "@AI800  ; Astrolog chart info.",

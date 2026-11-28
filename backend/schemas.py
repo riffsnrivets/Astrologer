@@ -33,7 +33,7 @@ class TimezoneResolutionRequest(BaseModel):
     date: str = Field(..., description="YYYY-MM-DD")
     time: str = Field(..., description="HH:MM (24-hour)")
     timezone: str = Field(..., description="IANA timezone identifier")
-    lang: LanguageCode = "tr"
+    lang: LanguageCode = "en"
 
 
 class TimezoneResolutionResponse(BaseModel):
@@ -47,10 +47,10 @@ class TimezoneResolutionResponse(BaseModel):
 
 
 class BirthDataInput(BaseModel):
-    name: str = "Adsız Harita"
+    name: str = "Untitled Chart"
     date: str = Field(..., description="YYYY-MM-DD")
     time: str = Field(..., description="HH:MM (24-hour)")
-    location_name: str = "Bilinmeyen Konum"
+    location_name: str = "Unknown Location"
     latitude: float = Field(..., description="North positive, South negative")
     longitude: float = Field(..., description="East positive, West negative")
     timezone: Optional[str] = Field(default=None, description="IANA timezone, e.g. Africa/Dakar")
@@ -71,7 +71,7 @@ class BirthDataInput(BaseModel):
         description="P=Placidus, W=Whole Sign, K=Koch, E=Equal, R=Regiomontanus, C=Campanus",
     )
     true_node: bool = Field(default=False, description="False=Mean Node (Astrolog default), True=True Node")
-    lang: LanguageCode = "tr"
+    lang: LanguageCode = "en"
 
 
 class PlanetPosition(BaseModel):
@@ -207,7 +207,7 @@ class TransitSnapshotRequest(BaseModel):
     orb_mode: Literal["tight_1deg", "standard", "custom"] = "tight_1deg"
     custom_orb: Optional[float] = None
     slow_planets_only: bool = False
-    lang: LanguageCode = "tr"
+    lang: LanguageCode = "en"
 
 
 class TransitSnapshotResponse(BaseModel):
@@ -227,7 +227,7 @@ class TransitScanRequest(BaseModel):
     display_utc_offset_hours: float = Field(default=3.0, description="Timezone offset for displaying exact hit timestamps")
     slow_planets_only: bool = True
     major_aspects_only: bool = True
-    lang: LanguageCode = "tr"
+    lang: LanguageCode = "en"
 
 
 class TransitScanHit(BaseModel):
@@ -261,7 +261,7 @@ class TransitScanResponse(BaseModel):
 class ProgressionRequest(BaseModel):
     natal: BirthDataInput
     target_date: str = Field(..., description="YYYY-MM-DD")
-    lang: LanguageCode = "tr"
+    lang: LanguageCode = "en"
 
 
 class ProgressionResponse(BaseModel):
@@ -281,7 +281,7 @@ class SynastryRequest(BaseModel):
     person2: BirthDataInput = Field(..., description="Partner / Second person (Outer Wheel)")
     orb_mode: Literal["standard", "tight"] = "standard"
     include_minor_aspects: bool = False
-    lang: LanguageCode = "tr"
+    lang: LanguageCode = "en"
 
 
 class SynastryHighlight(BaseModel):
@@ -349,7 +349,7 @@ class MarkdownExportRequest(BaseModel):
     include_synastry: bool = False
     partner: Optional[BirthDataInput] = None
     custom_question: Optional[str] = None
-    lang: LanguageCode = "tr"
+    lang: LanguageCode = "en"
 
 
 class MarkdownExportResponse(BaseModel):
@@ -390,7 +390,7 @@ class SavedReadingItem(BaseModel):
     profile_slug: str
     title: str
     focus_mode: str = "general"
-    lang: LanguageCode = "tr"
+    lang: LanguageCode = "en"
     source_ai: str = "Gemini"
     created_at: str
     filename: str
@@ -407,7 +407,7 @@ class SaveReadingRequest(BaseModel):
     title: str
     content_markdown: str
     focus_mode: str = "general"
-    lang: LanguageCode = "tr"
+    lang: LanguageCode = "en"
     source_ai: str = "Gemini"
     prompt_used: str = ""
 
@@ -438,7 +438,7 @@ class AskGeminiDesktopRequest(BaseModel):
     include_synastry: bool = False
     partner: Optional[BirthDataInput] = None
     custom_question: Optional[str] = None
-    lang: LanguageCode = "tr"
+    lang: LanguageCode = "en"
     auto_send: bool = True
     target_ai: Literal["gemini", "chatgpt", "claude"] = "gemini"
 
@@ -467,5 +467,5 @@ class BrowserControlRequest(BaseModel):
     profile_name: Optional[str] = None
     title: Optional[str] = None
     focus_mode: str = "general"
-    lang: LanguageCode = "tr"
+    lang: LanguageCode = "en"
 

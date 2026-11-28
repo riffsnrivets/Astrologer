@@ -102,7 +102,7 @@ def scan_external_chart_folder(folder_path: Optional[str] = None) -> ExternalFol
             if _is_skippable_system_as(path, content):
                 continue
             birth_data = parse_astrolog_as_content(content)
-            if not birth_data.name or birth_data.name.strip() == "Adsız Harita":
+            if not birth_data.name or birth_data.name.strip() in ("Untitled Chart", "Adsız Harita"):
                 birth_data = birth_data.model_copy(update={"name": path.stem})
             charts.append(
                 ExternalChartFileItem(
@@ -126,7 +126,7 @@ def scan_external_chart_folder(folder_path: Optional[str] = None) -> ExternalFol
 def _slugify_profile(profile_name: str) -> str:
     norm = normalize_text(profile_name)
     slug = re.sub(r"[^a-z0-9]+", "_", norm).strip("_")
-    return slug or "adsiz_profil"
+    return slug or "untitled_profile"
 
 
 def _make_preview_snippet(content_markdown: str, max_len: int = 160) -> str:
@@ -206,9 +206,9 @@ def save_reading(req: SaveReadingRequest) -> SavedReadingDetail:
 
     item = SavedReadingItem(
         id=reading_id,
-        profile_name=req.profile_name.strip() or "Adsız Harita",
+        profile_name=req.profile_name.strip() or "Untitled Chart",
         profile_slug=profile_slug,
-        title=req.title.strip() or "AI Yorumu",
+        title=req.title.strip() or "AI Reading",
         focus_mode=req.focus_mode,
         lang=req.lang,
         source_ai=req.source_ai,

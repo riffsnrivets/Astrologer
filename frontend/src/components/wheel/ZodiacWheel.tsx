@@ -169,7 +169,7 @@ export function ZodiacWheel({
   outerLabel = 'Transit',
   activeAspects,
   theme = 'dark',
-  lang = 'tr',
+  lang = 'en',
   selectedPlanetId = null,
   onSelectPlanet,
   showMinorAspects = false,
@@ -189,7 +189,7 @@ export function ZodiacWheel({
   }>({ x: 0, y: 0, width: 600, height: 600 });
 
   const mode: WheelThemeMode = theme === 'light' ? 'light' : 'dark';
-  const copy = WHEEL_I18N[lang] ?? WHEEL_I18N.tr;
+  const copy = WHEEL_I18N[lang] ?? WHEEL_I18N.en;
   const resolvedInnerLabel = innerLabel?.trim() || 'Natal';
   const palette = WHEEL_THEMES[mode];
   const elementColors = ELEMENT_PALETTES[mode];

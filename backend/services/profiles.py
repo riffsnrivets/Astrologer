@@ -18,8 +18,8 @@ PROFILES_DIR = USER_DATA_DIR / "profiles"
 PROFILES_PATH = PROFILES_DIR / "profiles.json"
 SAMPLE_CHARTS_DIR = BUNDLE_DIR / "data" / "sample_charts"
 SAMPLE_SEEDS = (
-    ("sample-defne-yildiz", "Defne_Yildiz.as", "Örnek kadın haritası (Defne_Yildiz.as)"),
-    ("sample-kerem-aydin", "Kerem_Aydin.as", "Örnek erkek haritası (Kerem_Aydin.as)"),
+    ("sample-clara-bennett", "Clara_Bennett.as", "Sample female chart (Clara_Bennett.as)"),
+    ("sample-ethan-walker", "Ethan_Walker.as", "Sample male chart (Ethan_Walker.as)"),
 )
 
 _LOCK = threading.Lock()

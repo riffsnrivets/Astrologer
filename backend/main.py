@@ -78,7 +78,7 @@ FRONTEND_DIST = BUNDLE_DIR / "frontend" / "dist"
 app = FastAPI(
     title="Astrologer API — Riffs & Rivets",
     version="2.0.0",
-    description="Riffs & Rivets stüdyosunun Swiss Ephemeris tabanlı Natal, Transit, İlerletim, Sinastri, Explorer ve Entegre Gemini Yorum Köprüsü servisi.",
+    description="Swiss Ephemeris Natal, Transit, Progression, Synastry, Explorer & Embedded Gemini Bridge API by Riffs & Rivets.",
 )
 
 app.add_middleware(
@@ -105,9 +105,9 @@ class AstrologExportResponse(BaseModel):
     content: str
 
 
-def _resolve_birth_offsets(birth: BirthDataInput, lang: LanguageCode = "tr") -> tuple[float, float, float, str]:
+def _resolve_birth_offsets(birth: BirthDataInput, lang: LanguageCode = "en") -> tuple[float, float, float, str]:
     """Determines (utc_offset, std_offset, dst_offset, summary_str) for a BirthDataInput."""
-    eff_lang: LanguageCode = lang or birth.lang or "tr"
+    eff_lang: LanguageCode = lang or birth.lang or "en"
 
     if birth.manual_utc_offset_hours is not None:
         utc_off = float(birth.manual_utc_offset_hours)
@@ -165,7 +165,7 @@ def _compute_natal_with_lang(birth: BirthDataInput, lang: LanguageCode) -> Natal
 
 
 def _build_markdown_bundle(req: MarkdownExportRequest) -> MarkdownExportResponse:
-    lang = req.lang or req.natal.lang or "tr"
+    lang = req.lang or req.natal.lang or "en"
     natal = _compute_natal_with_lang(req.natal, lang)
 
     today_iso = date.today().isoformat()
@@ -222,7 +222,7 @@ def health_check():
 def api_search_cities(
     q: str = Query(default="", description="City or country query"),
     limit: int = Query(default=20, ge=1, le=50),
-    lang: LanguageCode = Query(default="tr", description="Language code: tr, en, fr"),
+    lang: LanguageCode = Query(default="en", description="Language code: en, tr, fr"),
 ):
     if not q or not q.strip():
         return []
@@ -240,7 +240,7 @@ def api_resolve_timezone(req: TimezoneResolutionRequest):
 @app.post("/api/chart/preview", response_model=QuickPreviewResponse)
 def api_calculate_preview(birth: BirthDataInput):
     try:
-        lang = birth.lang or "tr"
+        lang = birth.lang or "en"
         utc_off, _, _, summary = _resolve_birth_offsets(birth, lang=lang)
         return calculate_quick_preview(
             birth=birth,
@@ -254,7 +254,7 @@ def api_calculate_preview(birth: BirthDataInput):
 @app.post("/api/chart/natal", response_model=NatalChartResponse)
 def api_calculate_natal(birth: BirthDataInput):
     try:
-        desktop_bridge.set_context(birth.name, lang=birth.lang or "tr")
+        desktop_bridge.set_context(birth.name, lang=birth.lang or "en")
         return _compute_natal_with_lang(birth, birth.lang)
     except Exception as exc:
         raise HTTPException(status_code=400, detail=f"Natal chart calculation error: {exc}") from exc

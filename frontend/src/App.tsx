@@ -97,8 +97,8 @@ interface ToastState {
 }
 
 const LANG_OPTIONS: Array<{ code: LanguageCode; label: string }> = [
-  { code: 'tr', label: 'TR' },
   { code: 'en', label: 'EN' },
+  { code: 'tr', label: 'TR' },
   { code: 'fr', label: 'FR' },
 ];
 
