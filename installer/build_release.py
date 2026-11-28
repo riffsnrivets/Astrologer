@@ -94,6 +94,7 @@ def main() -> None:
         "--version-file", str(version_file),
         "--add-data", "frontend/dist;frontend/dist",
         "--add-data", "data/ephem;data/ephem",
+        "--add-data", "data/sample_charts;data/sample_charts",
         "--add-data", "data/atlas.as;data",
         "--add-data", "data/timezone.as;data",
         "--add-data", "data/astrologer.ico;data",
@@ -117,6 +118,9 @@ def main() -> None:
     frozen_dir = DIST_DIR / "Astrologer"
     frozen_exe = frozen_dir / "Astrologer.exe"
     assert frozen_exe.is_file(), "Astrologer.exe was not produced by PyInstaller!"
+
+    # Copy visible sample_charts (.as files) right next to Astrologer.exe for both Portable and Setup builds
+    shutil.copytree(ROOT_DIR / "data" / "sample_charts", frozen_dir / "sample_charts", dirs_exist_ok=True)
 
     # 4. Run Automated Self-Test on the compiled standalone Astrologer.exe!
     print("\n>>> Running headless self-test on compiled Astrologer.exe...", flush=True)

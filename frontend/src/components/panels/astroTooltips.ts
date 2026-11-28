@@ -2,13 +2,13 @@ import type { BirthDataInput, FocusMode, LanguageCode } from '../../types/astrol
 import { TRANSLATIONS } from '../../i18n/translations';
 
 export const DEFAULT_BIRTH_DATA: BirthDataInput = {
-  name: 'Fatma Sow',
-  date: '1997-08-02',
-  time: '12:00',
-  location_name: 'Saint-Louis, Senegal',
-  latitude: 16.0179,
-  longitude: -16.4896,
-  timezone: 'Africa/Dakar',
+  name: 'Defne Yıldız',
+  date: '1994-05-15',
+  time: '14:30',
+  location_name: 'İstanbul, Türkiye',
+  latitude: 41.013889,
+  longitude: 28.949722,
+  timezone: 'Europe/Istanbul',
   manual_utc_offset_hours: null,
   manual_std_offset_hours: null,
   manual_dst_hours: null,
@@ -17,13 +17,13 @@ export const DEFAULT_BIRTH_DATA: BirthDataInput = {
 };
 
 export const DEFAULT_PARTNER_DATA: BirthDataInput = {
-  name: 'Lucas Moreau',
-  date: '1995-05-14',
-  time: '15:30',
-  location_name: 'Paris, France',
-  latitude: 48.8566,
-  longitude: 2.3522,
-  timezone: 'Europe/Paris',
+  name: 'Kerem Aydın',
+  date: '1992-10-21',
+  time: '09:15',
+  location_name: 'İzmir, Türkiye',
+  latitude: 38.412778,
+  longitude: 27.138333,
+  timezone: 'Europe/Istanbul',
   manual_utc_offset_hours: null,
   manual_std_offset_hours: null,
   manual_dst_hours: null,

@@ -30,7 +30,7 @@ class DesktopBridge:
         self.browser_visible: bool = False
         self.layout_mode: Literal["app_only", "split", "browser_full"] = "app_only"
         self.current_url: str = AI_TARGET_URLS["gemini"]
-        self.active_profile_name: str = "Fatma Sow"
+        self.active_profile_name: str = "Defne Yıldız"
         self.active_focus_mode: str = "general"
         self.active_lang: str = "tr"
         self.last_prompt_used: str = ""

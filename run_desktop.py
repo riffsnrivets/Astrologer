@@ -839,13 +839,13 @@ def _run_self_test(out_path: str) -> int:
         assert len(cities) > 0 and cities[0]["country_code"] == "SN"
 
         sample_birth = {
-            "name": "SelfTest",
-            "date": "1997-08-02",
-            "time": "12:00",
-            "location_name": "Saint-Louis, Senegal",
-            "latitude": 16.0179,
-            "longitude": -16.4896,
-            "timezone": "Africa/Dakar",
+            "name": "Defne Yıldız",
+            "date": "1994-05-15",
+            "time": "14:30",
+            "location_name": "İstanbul, Türkiye",
+            "latitude": 41.013889,
+            "longitude": 28.949722,
+            "timezone": "Europe/Istanbul",
             "house_system": "P",
             "true_node": False,
             "lang": "tr",

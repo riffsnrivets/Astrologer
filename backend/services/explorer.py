@@ -18,7 +18,7 @@ from backend.schemas import (
     SavedReadingDetail,
     SavedReadingItem,
 )
-from backend.paths import USER_DATA_DIR
+from backend.paths import BUNDLE_DIR, USER_DATA_DIR, get_exe_dir
 from backend.services.astro_file_io import decode_as_bytes, parse_astrolog_as_content
 from backend.services.atlas import normalize_text
 
@@ -36,12 +36,15 @@ _WS_RE = re.compile(r"\s+")
 
 
 def resolve_default_chart_folder(folder_path: Optional[str] = None) -> Path:
-    """Resolve the chart folder path, defaulting to `~/Desktop/Astro` or `USER_DATA_DIR`."""
+    """Resolve the chart folder path, defaulting to bundled fictional `sample_charts`."""
     if folder_path and folder_path.strip():
         return Path(folder_path.strip()).expanduser()
-    desktop_astro = Path.home() / "Desktop" / "Astro"
-    if desktop_astro.is_dir():
-        return desktop_astro
+    exe_samples = get_exe_dir() / "sample_charts"
+    if exe_samples.is_dir():
+        return exe_samples
+    bundled_samples = BUNDLE_DIR / "data" / "sample_charts"
+    if bundled_samples.is_dir():
+        return bundled_samples
     return USER_DATA_DIR
 
 

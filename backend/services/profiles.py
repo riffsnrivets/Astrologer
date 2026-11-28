@@ -10,13 +10,17 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import List, Optional
 
-from backend.paths import USER_DATA_DIR
+from backend.paths import BUNDLE_DIR, USER_DATA_DIR
 from backend.schemas import BirthDataInput, SavedProfile
 from backend.services.astro_file_io import decode_as_bytes, parse_astrolog_as_content
 
 PROFILES_DIR = USER_DATA_DIR / "profiles"
 PROFILES_PATH = PROFILES_DIR / "profiles.json"
-DEFAULT_SEED_AS_PATH = Path.home() / "Desktop" / "Astro" / "Fatma.as"
+SAMPLE_CHARTS_DIR = BUNDLE_DIR / "data" / "sample_charts"
+SAMPLE_SEEDS = (
+    ("sample-defne-yildiz", "Defne_Yildiz.as", "Örnek kadın haritası (Defne_Yildiz.as)"),
+    ("sample-kerem-aydin", "Kerem_Aydin.as", "Örnek erkek haritası (Kerem_Aydin.as)"),
+)
 
 _LOCK = threading.Lock()
 
@@ -36,23 +40,24 @@ def _write_profiles_unlocked(profiles: List[SavedProfile]) -> None:
 
 def _seed_initial_profiles() -> List[SavedProfile]:
     profiles: List[SavedProfile] = []
-    if DEFAULT_SEED_AS_PATH.exists():
-        try:
-            content = decode_as_bytes(DEFAULT_SEED_AS_PATH.read_bytes())
-            birth = parse_astrolog_as_content(content)
-            now = _utc_now_iso()
-            profiles.append(
-                SavedProfile(
-                    id="fatma-sow",
-                    birth_data=birth,
-                    notes="Örnek harita (Fatma.as dosyasından otomatik yüklendi)",
-                    created_at=now,
-                    updated_at=now,
+    now = _utc_now_iso()
+    for seed_id, filename, note_text in SAMPLE_SEEDS:
+        seed_path = SAMPLE_CHARTS_DIR / filename
+        if seed_path.is_file():
+            try:
+                content = decode_as_bytes(seed_path.read_bytes())
+                birth = parse_astrolog_as_content(content)
+                profiles.append(
+                    SavedProfile(
+                        id=seed_id,
+                        birth_data=birth,
+                        notes=note_text,
+                        created_at=now,
+                        updated_at=now,
+                    )
                 )
-            )
-        except Exception:
-            # Never crash app startup if an external seed file is malformed.
-            profiles = []
+            except Exception:
+                continue
     _write_profiles_unlocked(profiles)
     return profiles
 
